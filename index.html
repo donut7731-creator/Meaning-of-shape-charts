@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meaning of shape charts | ความหมายรูปร่างชาร์ตทั้ง 7 แบบในโหราศาสตร์ตะวันตก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&family=Sriracha&display=swap" rel="stylesheet" />
+  <style>
+    /* หากมีไฟล์ฟอนต์ JS Toomtam อยู่ในโฟลเดอร์เดียวกับ index.html สามารถลบคอมเมนต์ @font-face ด้านล่างเพื่อเปิดใช้งานได้ครับ
+    @font-face {
+      font-family: 'JS Toomtam';
+      src: url('JSToomtam.ttf') format('truetype');
+      font-display: swap;
+    }
+    */
+    :root {
+      --font-heading: 'JS Toomtam', 'Mali', 'Sriracha', cursive;
+      --font-body: 'Prompt', 'Noto Sans Thai', sans-serif;
+      --bg-top: #2b1055;
+      --bg-mid: #5b2a86;
+      --bg-bottom: #ffd6e8;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #2d1b4e;
+      --text-muted: #5c4b7d;
+      --accent-purple: #6b21a8;
+      --accent-pink: #ec4899;
+      --c-spread: #3b82f6;
+      --c-focus: #10b981;
+      --c-balance: #f59e0b;
+      --c-dynamic: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    header {
+      text-align: center;
+      padding: 56px 20px 28px;
+      color: #ffffff;
+    }
+
+    header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 12px;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+      color: #f3e8ff;
+      font-weight: 300;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .overview-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 20px 24px;
+      margin: 0 auto 30px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .overview-box h2 {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      color: #ffd6e8;
+      margin-bottom: 8px;
+    }
+
+    .overview-box p {
+      font-size: 0.94rem;
+      color: #f3e8ff;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.96);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: 0 6px 20px rgba(43, 16, 85, 0.25);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #ffffff;
+      color: var(--accent-purple);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 24px rgba(43, 16, 85, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(43, 16, 85, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .badge.spread { background: var(--c-spread); }
+    .badge.focus { background: var(--c-focus); }
+    .badge.balance { background: var(--c-balance); }
+    .badge.dynamic { background: var(--c-dynamic); }
+
+    .svg-preview {
+      width: 110px;
+      height: 110px;
+      margin: 4px auto 14px;
+      display: block;
+    }
+
+    .card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      color: var(--bg-top);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .card .meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .card .summary {
+      font-size: 0.91rem;
+      color: #3f3060;
+      margin-bottom: 14px;
+    }
+
+    .card .cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-pink);
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 9, 48, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f3e8ff;
+      color: var(--accent-purple);
+      font-size: 1.25rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      padding-right: 40px;
+      flex-wrap: wrap;
+    }
+
+    .modal-svg {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--bg-top);
+      line-height: 1.15;
+    }
+
+    .modal-header .subtitle {
+      font-size: 0.9rem;
+      color: #6b5b95;
+      margin-top: 4px;
+    }
+
+    .modal-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .info-pill {
+      background: #f8f2ff;
+      color: var(--accent-purple);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #f1e8ff;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #f5f0ff;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      color: #fff;
+    }
+
+    .tab-content {
+      font-size: 0.96rem;
+      color: #362559;
+      background: #fdf9ff;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #f0e3ff;
+    }
+
+    .tab-content h4 {
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .top-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(43, 16, 85, 0.35);
+      display: none;
+      z-index: 900;
+    }
+
+    .top-btn.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meaning of shape charts</h1>
+    <p>ทำความเข้าใจรูปร่างดวงชะตาทั้ง 7 แบบตามแนวคิดของ Marc Edmund Jones เพื่อมองเห็นภาพรวมของพลังงานและทิศทางชีวิตก่อนเจาะลึกตำแหน่งดาวรายดวง</p>
+  </header>
+
+  <main class="container">
+    <section class="overview-box">
+      <h2>ทำไมต้องดูรูปร่างชาร์ต (Chart Shapes) เป็นอันดับแรก?</h2>
+      <p>ก่อนที่จะอ่านว่าดาวแต่ละดวงอยู่ราศีหรือเรือนใด การมองภาพรวมว่าดาวทั้ง 10 ดวง (Sun – Pluto) กระจายตัวหรือกระจุกตัวกันแบบไหนบนวงล้อ 360° จะช่วยให้เห็น "สไตล์การใช้พลังงานชีวิต" ของเจ้าชะตาได้อย่างรวดเร็ว</p>
+    </section>
+
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อรูปร่างชาร์ต เช่น Bowl, Bucket, กระจาย, ถัง..." />
+      </div>
+      <div class="filter-row" id="categoryFilters">
+        <button class="filter-btn active" data-filter="all">ทั้งหมด (7 แบบ)</button>
+        <button class="filter-btn" data-filter="spread">สายกระจาย/รอบด้าน</button>
+        <button class="filter-btn" data-filter="focus">สายโฟกัส/เฉพาะทาง</button>
+        <button class="filter-btn" data-filter="balance">สายสมดุลสองขั้ว</button>
+        <button class="filter-btn" data-filter="dynamic">สายขับเคลื่อน/เอกลักษณ์</button>
+      </div>
+    </section>
+
+    <section class="grid" id="shapesGrid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeModal" aria-label="ปิด">×</button>
+      <div class="modal-header">
+        <div id="mSvgContainer" class="modal-svg"></div>
+        <div>
+          <h2 id="mTitle"></h2>
+          <div class="subtitle" id="mSubtitle"></div>
+        </div>
+      </div>
+      <div class="modal-info-row">
+        <span class="info-pill" id="mCategory"></span>
+        <span class="info-pill" id="mSpan"></span>
+      </div>
+      <div class="tabs" id="modalTabs">
+        <button class="tab-btn active" data-tab="structure">ลักษณะโครงสร้าง</button>
+        <button class="tab-btn" data-tab="meaning">ความหมายและนิสัย</button>
+        <button class="tab-btn" data-tab="strength">จุดแข็ง & ข้อควรระวัง</button>
+        <button class="tab-btn" data-tab="tips">วิธีอ่านสำหรับมือใหม่</button>
+      </div>
+      <div class="tab-content" id="tabContent"></div>
+    </div>
+  </div>
+
+  <button class="top-btn" id="topBtn" title="กลับขึ้นด้านบน">↑</button>
+
+  <script>
+    const categoryLabels = {
+      spread: "สายกระจาย/รอบด้าน",
+      focus: "สายโฟกัส/เฉพาะทาง",
+      balance: "สายสมดุลสองขั้ว",
+      dynamic: "สายขับเคลื่อน/เอกลักษณ์"
+    };
+
+    const shapesData = [
+      {
+        id: "splash",
+        name: "Splash (กระจายทั่ววง)",
+        eng: "Splash Pattern",
+        category: "spread",
+        span: "กระจายครบ 360° (ไม่มีช่องว่างใหญ่)",
+        angles: [10, 45, 85, 125, 165, 200, 235, 275, 310, 340],
+        summary: "ดาวกระจายตัวสม่ำเสมอทั่วทั้งดวงชะตา สนใจหลากหลายด้านและปรับตัวเก่ง",
+        structure: "ดาวเคราะห์ทั้ง 10 ดวงกระจายอยู่แทบทั่วทุกมุมของวงล้อ ไม่มีช่องว่างขนาดใหญ่เกิน 60°–90° ที่ไร้ดาวเลย",
+        meaning: "เป็นคนที่มีความสนใจหลากหลาย ชอบเรียนรู้สิ่งใหม่ ๆ หลายแขนง สามารถเชื่อมโยงมุมมองจากหลายด้านเข้าด้วยกันได้ดี มักมีประสบการณ์ชีวิตที่กว้างขวาง",
+        strength: "จุดแข็ง: รอบรู้ ปรับตัวเก่ง เปิดกว้าง มองภาพรวมได้ครบ | ข้อควรระวัง: อาจกระจายพลังงานมากเกินไปจนขาดความลึกซึ้งเฉพาะทางหรือจับจด",
+        tips: "แนะนำให้ดูว่าดาวเจ้าเรือนลัคนาหรือ Stellium เล็ก ๆ ไปอยู่จุดใด เพื่อช่วยหา 'แกนหลัก' ที่จะดึงพลังที่กระจายอยู่ให้มารวมกันได้"
+      },
+      {
+        id: "bundle",
+        name: "Bundle (กระจุกตัว)",
+        eng: "Bundle / Wedge Pattern",
+        category: "focus",
+        span: "กระจุกตัวไม่เกิน 120° (4 ราศี)",
+        angles: [20, 32, 46, 58, 70, 82, 95, 108, 120, 132],
+        summary: "ดาวรวมตัวกันแน่นในพื้นที่แคบ ๆ เกิดสมาธิและพลังโฟกัสเฉพาะทางสูงมาก",
+        structure: "ดาวเคราะห์ทั้งหมดอยู่ในช่วงองศาไม่เกิน 120° (ประมาณหนึ่งในสามของวงล้อ) และปล่อยให้พื้นที่อีกกว่า 240° ว่างเปล่า",
+        meaning: "เป็นคนที่ทุ่มเทให้กับเรื่องที่สนใจแบบสุดตัว มีมุมมองเฉพาะตัวชัดเจน ไม่ค่อยชอบเรื่องผิวเผิน มักประสบความสำเร็จได้ดีในงานที่ต้องอาศัยความเชี่ยวชาญเฉพาะด้าน",
+        strength: "จุดแข็ง: โฟกัสแม่นยำ เชี่ยวชาญลึกซึ้ง พึ่งพาตัวเองสูง | ข้อควรระวัง: อาจมีมุมมองที่แคบ ยึดติดกับพื้นที่ปลอดภัย หรือมองข้ามมุมมองของโลกภายนอก",
+        tips: "สังเกตว่ากลุ่มดาวไปกระจุกตัวอยู่ที่เรือนไหน เพราะกลุ่มเรือนนั้นคือ 'เวทีหลักของทั้งชีวิต' ส่วนฝั่งที่ว่างเปล่ามักเรียนรู้ผ่านการมีปฏิสัมพันธ์กับผู้คนภายนอก"
+      },
+      {
+        id: "bowl",
+        name: "Bowl (รูปชาม)",
+        eng: "Bowl Pattern",
+        category: "focus",
+        span: "รวมอยู่ในครึ่งวงกลมไม่เกิน 180°",
+        angles: [10, 28, 45, 68, 86, 105, 122, 145, 162, 178],
+        summary: "ดาวรวมตัวกันในครึ่งวงกลม ทำให้มีเป้าหมายชัดเจนและมักรู้สึกอยากเติมเต็มอีกครึ่งหนึ่ง",
+        structure: "ดาวเคราะห์ทั้งหมดอยู่ในฝั่งเดียวของวงล้อ (ไม่เกิน 180°) โดยมีเส้นแบ่งเป็นครึ่งที่มีดาว กับครึ่งที่ว่างเปล่าอย่างชัดเจน",
+        meaning: "เป็นคนที่มีความเป็นตัวของตัวเองสูง รู้ว่าตัวเองต้องการอะไร และมักรู้สึกว่าต้องออกไปค้นหาหรือทำภารกิจบางอย่างเพื่อเติมเต็มพื้นที่ว่างในครึ่งที่ไม่มีดาว",
+        strength: "จุดแข็ง: พึ่งพาตนเองได้ มีจุดมุ่งหมายชัดเจน ขยันสร้างสิ่งที่มีความหมาย | ข้อควรระวัง: อาจรู้สึกว่าชีวิตขาดบางอย่างอยู่เสมอ หรือยึดติดกับฝั่งที่ตัวเองถนัด",
+        tips: "ให้สังเกต 'ดาวนำหน้า (Leading Planet)' ซึ่งคือดาวดวงแรกในฝั่งที่มีดาวเมื่อหมุนตามเข็มนาฬิกา ดาวดวงนั้นจะบอกลักษณะการพุ่งเข้าหาโลกของเจ้าชะตา"
+      },
+      {
+        id: "locomotive",
+        name: "Locomotive (หัวรถจักร)",
+        eng: "Locomotive Pattern",
+        category: "dynamic",
+        span: "กระจายประมาณ 240° (ว่าง ~120°)",
+        angles: [15, 42, 68, 95, 118, 146, 175, 202, 228, 250],
+        summary: "พลังขับเคลื่อนสูง มีแรงผลักดันในการลงมือทำและมักมุ่งไปข้างหน้าอย่างต่อเนื่อง",
+        structure: "ดาวกระจายตัวครอบคลุมพื้นที่ราว 2 ใน 3 ของวงล้อ (ประมาณ 240°) และมีช่องว่างโล่งขนาดใหญ่ราว 120° (มุม Trine)",
+        meaning: "เปรียบเสมือนขบวนรถไฟที่มีหัวรถจักรคอยลากไปข้างหน้า เจ้าชะตามักเป็นคนที่มีความมุ่งมั่นสูง ไม่หยุดนิ่ง ชอบแก้ปัญหาและลงมือทำให้เกิดผลลัพธ์จริง",
+        strength: "จุดแข็ง: พลังงานสูง ลงมือทำจริง ฟื้นตัวและแก้ปัญหาเก่ง | ข้อควรระวัง: อาจกดดันตัวเองให้ต้องสำเร็จตลอดเวลาหรือทำงานหนักจนลืมพักผ่อน",
+        tips: "ดาวที่อยู่ตรงขอบแรกของขบวน (หัวรถจักร) เป็นจุดเริ่มต้นแรงขับ ส่วนช่องว่าง 120° คือแรงบันดาลใจหรือเป้าหมายที่ทำให้รถไฟขบวนนี้ออกวิ่ง"
+      },
+      {
+        id: "seesaw",
+        name: "Seesaw (ไม้กระดก)",
+        eng: "Seesaw Pattern",
+        category: "balance",
+        span: "แบ่งเป็น 2 กลุ่มใหญ่ฝั่งตรงข้ามกัน",
+        angles: [18, 35, 52, 70, 88, 195, 212, 232, 248, 265],
+        summary: "ชีวิตหมุนรอบการสร้างสมดุลระหว่างสองขั้ว สองทางเลือก หรือระหว่างตัวเรากับคนอื่น",
+        structure: "ดาวแบ่งออกเป็น 2 กลุ่มชัดเจนอยู่คนละฝั่งของวงล้อ โดยมีช่องว่างอย่างน้อย 60° คั่นอยู่ทั้งสองด้าน",
+        meaning: "เป็นคนที่มองเห็นสองด้านของเหรียญอยู่เสมอ เก่งเรื่องการเปรียบเทียบ ประสานงาน และเข้าใจมุมมองที่แตกต่าง มักเรียนรู้ชีวิตผ่านความสัมพันธ์หรือสถานการณ์ที่ต้องเลือก",
+        strength: "จุดแข็ง: ยุติธรรม เข้าใจคนอื่นรอบด้าน เจรจาประนีประนอมเก่ง | ข้อควรระวัง: อาจลังเล ตัดสินใจยาก หรือแกว่งไปมาระหว่างสองสุดขั้ว",
+        tips: "ดูว่ากลุ่มดาวทั้งสองฝั่งอยู่บนแกนเรือนใด (เช่น เรือน 1–7 คือตัวเอง vs คู่ครอง หรือ เรือน 4–10 คือบ้าน vs อาชีพ) เพื่อเข้าใจบททดสอบสมดุลหลักของชีวิต"
+      },
+      {
+        id: "bucket",
+        name: "Bucket (รูปถัง)",
+        eng: "Bucket / Funnel Pattern",
+        category: "focus",
+        span: "9 ดวงรวมฝั่งเดียว + 1 ดวงเป็นหูหิ้ว",
+        angles: [12, 32, 50, 72, 92, 110, 128, 148, 168, 270],
+        summary: "พลังทั้งหมดในชาร์ตถูกส่งผ่านและระบายออกทางดาวเดี่ยวที่เป็น 'หูหิ้วถัง'",
+        structure: "คล้ายรูปชาม (Bowl) ที่มีดาวกระจุกกันในครึ่งวงกลม แต่มีดาวเคราะห์แยกเดี่ยวออกมา 1 ดวงอยู่ฝั่งตรงข้าม ทำหน้าที่เหมือนหูหิ้ว",
+        meaning: "ดาวที่เป็น 'หูหิ้ว (Handle Planet)' คือจุดโฟกัสที่สำคัญที่สุดของชีวิต พลังงานและความสามารถทั้งหมดในตัวเจ้าชะตามักถูกนำไปขับเคลื่อนผ่านเรื่องราวของดาวดวงนั้น",
+        strength: "จุดแข็ง: มีเป้าหมายชีวิตชัดเจน ทรงพลังในการลงมือทำเพื่อส่วนรวม | ข้อควรระวัง: หากดาวหูหิ้วรับแรงกดดันมากเกินไป อาจรู้สึกเหมือนทุกอย่างตกมาอยู่ที่เรื่องเดียว",
+        tips: "วิธีอ่านที่เร็วที่สุดคือดู 'ดาวหูหิ้ว' ว่าคือดาวอะไร อยู่ราศีไหน และเรือนอะไร เพราะนั่นคือคำตอบของภารกิจหลักหรือทางออกของพลังงานทั้งหมด"
+      },
+      {
+        id: "splay",
+        name: "Splay (กางขาตั้ง / กระจายไม่สมมาตร)",
+        eng: "Splay / Tripod Pattern",
+        category: "dynamic",
+        span: "กระจุกเป็น 3 กลุ่มย่อยแบบไม่สม่ำเสมอ",
+        angles: [15, 32, 48, 130, 145, 162, 240, 265, 290, 320],
+        summary: "เป็นตัวของตัวเองสูง ไม่ชอบถูกตีกรอบ และมักมีเส้นทางชีวิตที่เป็นเอกลักษณ์เฉพาะตัว",
+        structure: "ดาวรวมตัวกันเป็นกลุ่มย่อย ๆ ราว 3 กลุ่ม (คล้ายขาตั้งกล้อง) แต่เว้นระยะห่างไม่เท่ากัน ทำให้ไม่สามารถจัดเข้าทรงสมมาตรอื่น ๆ ได้",
+        meaning: "เป็นคนที่คิดและใช้ชีวิตในแบบของตัวเอง ไม่ค่อยเดินตามสูตรสำเร็จของสังคม มีพรสวรรค์เฉพาะตัวหลายด้านที่ดูเหมือนไม่เกี่ยวกัน แต่นำมาสร้างสไตล์ใหม่ ๆ ได้",
+        strength: "จุดแข็ง: มีเอกลักษณ์ สร้างสรรค์ ปรับตัวเก่งและไม่ยึดติดกรอบเดิม | ข้อควรระวัง: อาจดูคาดเดายากหรือใช้พลังงานกระจัดกระจายระหว่างความสนใจหลายกลุ่ม",
+        tips: "ให้แยกอ่านทีละกลุ่มดาว (3 กลุ่มหลัก) แล้วดูว่าดาวใดเชื่อมกันด้วยมุม Trine หรือ Square เพื่อทำความเข้าใจจังหวะชีวิตที่ไม่เหมือนใคร"
+      }
+    ];
+
+    function buildChartSvg(angles, size = 110) {
+      const cx = size / 2;
+      const cy = size / 2;
+      const rOuter = size * 0.44;
+      const rInner = size * 0.34;
+      const rDots = size * 0.39;
+
+      let lines = "";
+      for (let i = 0; i < 12; i++) {
+        const rad = (i * 30 * Math.PI) / 180;
+        const x1 = cx + Math.cos(rad) * (size * 0.16);
+        const y1 = cy + Math.sin(rad) * (size * 0.16);
+        const x2 = cx + Math.cos(rad) * rOuter;
+        const y2 = cy + Math.sin(rad) * rOuter;
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d8b4fe" stroke-width="1" />`;
+      }
+
+      let dots = "";
+      angles.forEach((deg, idx) => {
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const x = cx + Math.cos(rad) * rDots;
+        const y = cy + Math.sin(rad) * rDots;
+        const isHandle = angles.length === 10 && deg === 270 && angles[8] === 168;
+        const color = isHandle ? "#f59e0b" : idx % 2 === 0 ? "#ec4899" : "#6b21a8";
+        const r = isHandle ? size * 0.048 : size * 0.036;
+        if (isHandle) {
+          dots += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 2" />`;
+        }
+        dots += `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#ffffff" stroke-width="1.2" />`;
+      });
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" class="svg-preview" aria-hidden="true">
+          <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="#f5efff" stroke="#6b21a8" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="#c084fc" stroke-width="1" stroke-dasharray="2 2" />
+          <circle cx="${cx}" cy="${cy}" r="${size * 0.16}" fill="#ffffff" stroke="#a855f7" stroke-width="1.5" />
+          ${lines}
+          ${dots}
+        </svg>
+      `;
+    }
+
+    const grid = document.getElementById("shapesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBtns = document.querySelectorAll("#categoryFilters .filter-btn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContent = document.getElementById("tabContent");
+    const topBtn = document.getElementById("topBtn");
+
+    let activeFilter = "all";
+    let selectedShape = null;
+
+    function renderShapes() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = shapesData.filter(s => {
+        const matchCat = activeFilter === "all" || s.category === activeFilter;
+        const matchSearch =
+          s.name.toLowerCase().includes(q) ||
+          s.eng.toLowerCase().includes(q) ||
+          s.summary.toLowerCase().includes(q) ||
+          s.meaning.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      filtered.forEach(s => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="badge ${s.category}">${categoryLabels[s.category]}</span>
+            </div>
+            ${buildChartSvg(s.angles, 110)}
+            <h3>${s.name}</h3>
+            <div class="meta">${s.span}</div>
+            <p class="summary">${s.summary}</p>
+          </div>
+          <div class="cta">กดดูความหมายและวิธีอ่าน →</div>
+        `;
+        card.addEventListener("click", () => openModal(s));
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(s) {
+      selectedShape = s;
+      document.getElementById("mSvgContainer").innerHTML = buildChartSvg(s.angles, 96);
+      document.getElementById("mTitle").textContent = s.name;
+      document.getElementById("mSubtitle").textContent = s.eng;
+      document.getElementById("mCategory").textContent = categoryLabels[s.category];
+      document.getElementById("mSpan").textContent = s.span;
+
+      tabBtns.forEach(b => b.classList.remove("active"));
+      tabBtns[0].classList.add("active");
+      showTab("structure");
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function showTab(tabKey) {
+      if (!selectedShape) return;
+      const titles = {
+        structure: "ลักษณะโครงสร้างบนวงล้อ 360°",
+        meaning: "ความหมายและนิสัยโดยรวม",
+        strength: "จุดแข็ง & ข้อควรระวัง",
+        tips: "วิธีอ่านสำหรับมือใหม่"
+      };
+      tabContent.innerHTML = `
+        <h4>${titles[tabKey]}</h4>
+        <p>${selectedShape[tabKey]}</p>
+      `;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderShapes();
+      });
+    });
+
+    searchInput.addEventListener("input", renderShapes);
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        showTab(btn.dataset.tab);
+      });
+    });
+
+    closeModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 250) {
+        topBtn.classList.add("show");
+      } else {
+        topBtn.classList.remove("show");
+      }
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderShapes();
+  </script>
+</body>
+</html>
